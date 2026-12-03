@@ -14,15 +14,9 @@ theorem OMA.solution : type_of% @OMA.S_mo_230986.main := by
     constructor
     · intro X hx
       simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hx
-      rcases hx with h|h|h <;> subst X <;> funext u v
-      all_goals rw [hr]
-      · rw [(hd u v).1]
-        obtain ⟨i,j⟩ := u; obtain ⟨k,l⟩ := v
-        fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> norm_num [cob,adw,w,E,F,H,Matrix.sub_apply,Matrix.mul_apply,Fin.sum_univ_two]
-      · rw [(hd u v).2.1]
-        obtain ⟨i,j⟩ := u; obtain ⟨k,l⟩ := v
-        fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> norm_num [cob,adw,w,E,F,H,Matrix.sub_apply,Matrix.mul_apply,Fin.sum_univ_two]
-      · rw [(hd u v).2.2]
+      rcases hx with rfl|rfl|rfl <;> funext u v <;> rw [hr]
+      all_goals
+        first | rw [(hd u v).1] | rw [(hd u v).2.1] | rw [(hd u v).2.2]
         obtain ⟨i,j⟩ := u; obtain ⟨k,l⟩ := v
         fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> norm_num [cob,adw,w,E,F,H,Matrix.sub_apply,Matrix.mul_apply,Fin.sum_univ_two]
     · intro g _
